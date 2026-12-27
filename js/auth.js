@@ -60,6 +60,26 @@ window.AuraFit = window.AuraFit || {};
 
   let authMode = 'login'; // 'login' | 'signup'
 
+  function applyAuthGate() {
+    const session = getSession();
+    const loggedIn = Boolean(session && session.email);
+    const landing = document.getElementById('landingView');
+    const navTabs = document.getElementById('mainNavTabs');
+    const panels = document.querySelectorAll('.tab-panel');
+
+    if (loggedIn) {
+      if (landing) landing.classList.add('hidden');
+      if (navTabs) navTabs.classList.remove('hidden');
+      const activeTab = document.querySelector('.nav-tab.active')?.dataset.tab || 'overview';
+      panels.forEach(p => p.classList.toggle('active', p.id === 'tab-' + activeTab));
+    } else {
+      if (window.AuraFit.Exercise?.stopActive) window.AuraFit.Exercise.stopActive();
+      if (landing) landing.classList.remove('hidden');
+      if (navTabs) navTabs.classList.add('hidden');
+      panels.forEach(p => p.classList.remove('active'));
+    }
+  }
+
   function updateHeader() {
     const session = getSession();
     const t = window.AuraFit.I18n ? window.AuraFit.I18n.t : (k) => k;
@@ -82,6 +102,7 @@ window.AuraFit = window.AuraFit || {};
       }
       if (userChip) userChip.classList.add('hidden');
     }
+    applyAuthGate();
   }
 
   function setAuthMode(mode) {
@@ -205,6 +226,12 @@ window.AuraFit = window.AuraFit || {};
     const btnOpen = document.getElementById('btnOpenAuth');
     if (btnOpen) btnOpen.addEventListener('click', () => openModal('login'));
 
+    const btnLandingLogin = document.getElementById('btnLandingLogin');
+    if (btnLandingLogin) btnLandingLogin.addEventListener('click', () => openModal('login'));
+
+    const btnLandingSignup = document.getElementById('btnLandingSignup');
+    if (btnLandingSignup) btnLandingSignup.addEventListener('click', () => openModal('signup'));
+
     const btnLogout = document.getElementById('btnLogout');
     if (btnLogout) btnLogout.addEventListener('click', logout);
 
@@ -228,5 +255,5 @@ window.AuraFit = window.AuraFit || {};
     updateHeader();
   }
 
-  window.AuraFit.Auth = { init, getSession, logout, openModal, updateHeader };
+  window.AuraFit.Auth = { init, getSession, logout, openModal, updateHeader, applyAuthGate };
 })();
