@@ -1,7 +1,7 @@
 window.AuraFit = window.AuraFit || {};
 
 (function () {
-  const STORAGE_KEY = 'aurafit360_state_v1';
+  let activeStorageKey = 'aurafit360_state_v1';
 
   function todayKey() {
     const d = new Date();
@@ -39,9 +39,9 @@ window.AuraFit = window.AuraFit || {};
     };
   }
 
-  function load() {
+  function load(key) {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(key || activeStorageKey);
       if (!raw) return defaultState();
       const parsed = JSON.parse(raw);
       return Object.assign(defaultState(), parsed, {
@@ -54,18 +54,25 @@ window.AuraFit = window.AuraFit || {};
     }
   }
 
-  const state = load();
+  const state = load(activeStorageKey);
+
+  function switchStorageKey(newKey) {
+    activeStorageKey = newKey || 'aurafit360_state_v1';
+    const next = load(activeStorageKey);
+    Object.keys(state).forEach(k => delete state[k]);
+    Object.assign(state, next);
+  }
 
   function save() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem(activeStorageKey, JSON.stringify(state));
     } catch (e) {
       // If images exceed localStorage quota, save state without raw base64 scans
       try {
         const light = Object.assign({}, state, {
           scans: { front: null, right: null, back: null, left: null }
         });
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(light));
+        localStorage.setItem(activeStorageKey, JSON.stringify(light));
       } catch (_) {}
     }
   }
@@ -143,6 +150,7 @@ window.AuraFit = window.AuraFit || {};
   window.AuraFit.Store = {
     state,
     save,
+    switchStorageKey,
     todayKey,
     addTimeline,
     getWaterToday,
