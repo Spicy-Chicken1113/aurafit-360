@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <div class="app-shell">
@@ -27,7 +27,7 @@
         </div>
       </div>
 
-      <nav class="nav-tabs" role="tablist" aria-label="Main sections">
+      <nav class="nav-tabs" id="mainNavTabs" role="tablist" aria-label="Main sections">
         <button class="nav-tab active" role="tab" aria-selected="true" data-tab="overview">
           <span class="nav-icon">◎</span><span data-i18n="nav_overview">Overview</span>
         </button>
@@ -72,6 +72,45 @@
 
     <!-- Main Content -->
     <main class="main-content">
+      <!-- ==================== LOGGED-OUT LANDING VIEW ==================== -->
+      <section id="landingView" class="landing-view hidden" aria-label="About AuraFit 360">
+        <div class="landing-hero">
+          <span class="eyebrow" data-i18n="landing_eyebrow">WELCOME TO AURAFIT 360</span>
+          <h1 data-i18n="landing_title">Understand your body, relieve discomfort, build healthier habits, and verify workouts live.</h1>
+          <p class="muted" data-i18n="landing_desc">
+            AuraFit 360 is a privacy-first wellness web app that brings together 360° body stats, symptom recovery guidance, smart meal &amp; water habit coaching, and live camera exercise verification—all in one place. Sign in or create an account to save your private progress.
+          </p>
+          <div class="hero-actions" style="justify-content:center;">
+            <button class="btn btn-primary btn-lg" id="btnLandingLogin" type="button" data-i18n="btn_login">Log in</button>
+            <button class="btn btn-secondary btn-lg" id="btnLandingSignup" type="button" data-i18n="auth_signup">Create Account</button>
+          </div>
+        </div>
+
+        <div class="landing-features">
+          <div class="card">
+            <h3 data-i18n="landing_f1_t">↻ 360° Body Scan &amp; BMI</h3>
+            <p class="muted tiny mt-8" data-i18n="landing_f1_d">Enter height and weight with 4-angle body views (Front, Right, Back, Left) to estimate BMI, body fat %, lean mass, BMR, TDEE, and daily water goals.</p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="landing_f2_t">✦ Symptom Relief Guide</h3>
+            <p class="muted tiny mt-8" data-i18n="landing_f2_d">Select or describe how you feel to receive practical immediate relief steps, posture advice, hydration correlations, and gentle recovery exercises.</p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="landing_f3_t">💧 Food &amp; Water Habit Coach</h3>
+            <p class="muted tiny mt-8" data-i18n="landing_f3_d">Log meals and cups of water to get macro estimates and personalized healthy habit suggestions tailored to your daily body stats.</p>
+          </div>
+          <div class="card">
+            <h3 data-i18n="landing_f4_t">⚡ Live Camera Exercise Cam</h3>
+            <p class="muted tiny mt-8" data-i18n="landing_f4_d">Verify 8 exercises—including Jumping Jacks, Squats, High Knees, Lunges, and Push-Ups—with real-time camera motion tracking and editable workout logs.</p>
+          </div>
+        </div>
+
+        <div class="card landing-privacy">
+          <strong data-i18n="landing_priv_t">Private by Design</strong>
+          <p class="muted tiny mt-8" data-i18n="landing_priv_d">Each account uses salted SHA-256 hashing and keeps its own separate BMI profile, 360° images, meal/water logs, and workout history strictly inside this browser. No external database is required.</p>
+        </div>
+      </section>
+
       <!-- ==================== OVERVIEW TAB ==================== -->
       <section class="tab-panel active" id="tab-overview" role="tabpanel">
         <div class="hero-card">
@@ -570,6 +609,22 @@
                 <strong>Shoulder Arm Raises</strong>
                 <span>Posture &amp; relief • Great for neck/shoulder tension</span>
               </button>
+              <button class="ex-option" data-exercise="lunges">
+                <strong>Alternating Lunges</strong>
+                <span>Lower body • Tracks step depth &amp; balance</span>
+              </button>
+              <button class="ex-option" data-exercise="push_ups">
+                <strong>Push-Ups</strong>
+                <span>Upper body &amp; core • Tracks chest drop &amp; press</span>
+              </button>
+              <button class="ex-option" data-exercise="side_crunches">
+                <strong>Standing Side Crunches</strong>
+                <span>Obliques &amp; core • Knee-to-elbow side crunch</span>
+              </button>
+              <button class="ex-option" data-exercise="torso_twists">
+                <strong>Torso Twists</strong>
+                <span>Mobility &amp; warm-up • Smooth shoulder rotation</span>
+              </button>
             </div>
 
             <div class="form-grid mt-16">
@@ -614,7 +669,10 @@
             </div>
 
             <div class="divider"></div>
-            <h4>Recent Verified Sessions</h4>
+            <div class="card-head" style="margin-bottom:8px;">
+              <h4 data-i18n="recent_sessions">Recent Verified Sessions</h4>
+              <button class="btn btn-ghost btn-sm hidden" id="btnClearWorkouts" type="button" data-i18n="btn_clear_workouts">Clear Log</button>
+            </div>
             <div id="workoutHistoryList" class="workout-history"></div>
           </div>
         </div>
@@ -696,15 +754,15 @@
   </div>
 
   <!-- Scripts (classic order so file:// and http://localhost both work cleanly) -->
-  <script src="js/state.js?v=3"></script>
-  <script src="js/i18n.js?v=3"></script>
-  <script src="js/auth.js?v=3"></script>
-  <script src="js/metrics.js?v=3"></script>
-  <script src="js/gemini.js?v=3"></script>
-  <script src="js/scanner.js?v=3"></script>
-  <script src="js/symptoms.js?v=3"></script>
-  <script src="js/nutrition.js?v=3"></script>
-  <script src="js/exercise.js?v=3"></script>
-  <script src="js/app.js?v=3"></script>
+  <script src="js/state.js?v=4"></script>
+  <script src="js/i18n.js?v=4"></script>
+  <script src="js/auth.js?v=4"></script>
+  <script src="js/metrics.js?v=4"></script>
+  <script src="js/gemini.js?v=4"></script>
+  <script src="js/scanner.js?v=4"></script>
+  <script src="js/symptoms.js?v=4"></script>
+  <script src="js/nutrition.js?v=4"></script>
+  <script src="js/exercise.js?v=4"></script>
+  <script src="js/app.js?v=4"></script>
 </body>
 </html>
