@@ -70,12 +70,12 @@
           </select>
           <button class="theme-btn" id="btnToggleTheme" type="button" title="Toggle light/dark mode">
             <span id="themeIcon">☀</span>
-            <span id="themeLabel">Light</span>
+            <span id="themeLabel" data-i18n="theme_light">Light</span>
           </button>
         </div>
         <button class="ai-pill" id="btnOpenSettings" style="width:100%;justify-content:center;" title="Configure Gemini API">
           <span class="status-dot" id="aiStatusDot"></span>
-          <span id="aiStatusLabel">Smart Local Mode</span>
+          <span id="aiStatusLabel" data-i18n="ai_local">Smart Local Mode</span>
         </button>
         <button class="btn btn-ghost btn-sm btn-block" id="btnLogout" type="button" data-i18n="btn_logout">Log out</button>
       </div>
@@ -259,37 +259,37 @@
             <p class="muted" data-i18n="scanner_desc">Enter your height &amp; weight, then provide 4 views (Front, Right, Back, Left) via camera or upload a 360° video/photos.</p>
           </div>
           <div class="unit-toggle" role="group" aria-label="Units">
-            <button class="unit-btn active" data-unit="metric">Metric (cm / kg)</button>
-            <button class="unit-btn" data-unit="imperial">Imperial (ft / lb)</button>
+            <button class="unit-btn active" data-unit="metric" data-i18n="unit_metric">Metric (cm / kg)</button>
+            <button class="unit-btn" data-unit="imperial" data-i18n="unit_imperial">Imperial (ft / lb)</button>
           </div>
         </div>
 
         <div class="scanner-grid">
           <!-- Left: Measurements + Capture -->
           <div class="card">
-            <h3>1. Your Baseline Measurements</h3>
+            <h3 data-i18n="sec_baseline">1. Your Baseline Measurements</h3>
             <div class="form-grid">
               <div class="field" id="heightMetricWrap">
-                <label for="inputHeightCm">Height (cm)</label>
+                <label for="inputHeightCm" data-i18n="lbl_height_cm">Height (cm)</label>
                 <input type="number" id="inputHeightCm" min="100" max="240" step="0.5" value="175" />
               </div>
               <div class="field hidden" id="heightImperialWrap">
-                <label>Height (ft / in)</label>
+                <label data-i18n="lbl_height_ft">Height (ft / in)</label>
                 <div class="inline-inputs">
                   <input type="number" id="inputHeightFt" min="3" max="8" value="5" placeholder="ft" />
                   <input type="number" id="inputHeightIn" min="0" max="11" value="9" placeholder="in" />
                 </div>
               </div>
               <div class="field">
-                <label for="inputWeight" id="labelWeight">Weight (kg)</label>
+                <label for="inputWeight" id="labelWeight" data-i18n="lbl_weight_kg">Weight (kg)</label>
                 <input type="number" id="inputWeight" min="25" max="300" step="0.1" value="69" />
               </div>
               <div class="field">
-                <label for="inputAge">Age</label>
+                <label for="inputAge" data-i18n="lbl_age">Age</label>
                 <input type="number" id="inputAge" min="13" max="110" value="28" />
               </div>
               <div class="field">
-                <label for="inputSex">Biological Sex</label>
+                <label for="inputSex" data-i18n="lbl_sex">Biological Sex</label>
                 <select id="inputSex">
                   <option value="male">Male</option>
                   <option value="female">Female</option>
@@ -297,7 +297,7 @@
                 </select>
               </div>
               <div class="field field-full">
-                <label for="inputActivity">Activity Level</label>
+                <label for="inputActivity" data-i18n="lbl_activity">Activity Level</label>
                 <select id="inputActivity">
                   <option value="1.2">Sedentary (desk job, little exercise)</option>
                   <option value="1.375" selected>Lightly active (1–3 days/week)</option>
@@ -311,7 +311,7 @@
             <div class="divider"></div>
 
             <div class="card-head">
-              <h3>2. Provide Your 360° Body View</h3>
+              <h3 data-i18n="sec_views">2. Provide Your 360° Body View</h3>
               <span class="badge" id="scanCountBadge">0 / 4 angles</span>
             </div>
 
@@ -325,7 +325,7 @@
                 🖼 Upload Photos (1–4)
                 <input type="file" id="inputPhotos360" accept="image/*" multiple hidden />
               </label>
-              <button class="btn btn-ghost" id="btnClearScans">Reset Views</button>
+              <button class="btn btn-ghost" id="btnClearScans" data-i18n="btn_reset_views">Reset Views</button>
             </div>
 
             <!-- Live Guided Camera Box -->
@@ -366,7 +366,7 @@
           <!-- Right: 360° Interactive Orbit + Full Body Stats -->
           <div class="card">
             <div class="card-head">
-              <h3>Interactive 360° Orbit Preview</h3>
+              <h3 data-i18n="orbit_title">Interactive 360° Orbit Preview</h3>
               <span class="badge badge-info" id="orbitAngleBadge">0° Front</span>
             </div>
 
@@ -375,9 +375,9 @@
                 <!-- Renders captured image OR responsive BMI silhouette SVG -->
               </div>
               <div class="orbit-controls">
-                <span class="tiny muted">Drag slider to rotate</span>
+                <span class="tiny muted" data-i18n="orbit_hint">Drag slider to rotate</span>
                 <input type="range" id="orbitSlider" min="0" max="3" step="1" value="0" />
-                <button class="btn btn-ghost btn-sm" id="btnAutoRotate">Auto-Spin</button>
+                <button class="btn btn-ghost btn-sm" id="btnAutoRotate" data-i18n="btn_autospin">Auto-Spin</button>
               </div>
             </div>
 
@@ -398,7 +398,7 @@
             </div>
 
             <div class="analysis-report" id="bodyAnalysisReport">
-              <h4>360° Posture &amp; Composition Insights</h4>
+              <h4 data-i18n="insights_title">360° Posture &amp; Composition Insights</h4>
               <p class="muted" id="bodyAnalysisText">
                 Click "Analyze 360° Body &amp; Compute Stats" to generate personalized insights based on your measurements and views.
               </p>
@@ -419,7 +419,7 @@
 
         <div class="two-col">
           <div class="card">
-            <h3>Select or Describe Symptoms</h3>
+            <h3 data-i18n="symptoms_pick">Select or Describe Symptoms</h3>
             <div class="chip-grid" id="symptomChips">
               <button class="chip" data-symptom="Lower back pain">Lower back pain</button>
               <button class="chip" data-symptom="Neck & shoulder tension">Neck &amp; shoulder tension</button>
@@ -434,13 +434,13 @@
             </div>
 
             <div class="field mt-16">
-              <label for="inputSymptomText">Additional details or custom symptom</label>
+              <label for="inputSymptomText" data-i18n="lbl_symptom_text">Additional details or custom symptom</label>
               <textarea id="inputSymptomText" rows="3" placeholder="e.g., Tight lower back after sitting for 6 hours, mild afternoon headache..."></textarea>
             </div>
 
             <div class="form-grid mt-12">
               <div class="field">
-                <label for="inputSeverity">Severity</label>
+                <label for="inputSeverity" data-i18n="lbl_severity">Severity</label>
                 <select id="inputSeverity">
                   <option value="mild">Mild (noticeable, manageable)</option>
                   <option value="moderate" selected>Moderate (affects focus/comfort)</option>
@@ -448,7 +448,7 @@
                 </select>
               </div>
               <div class="field">
-                <label for="inputDuration">Duration</label>
+                <label for="inputDuration" data-i18n="lbl_duration">Duration</label>
                 <select id="inputDuration">
                   <option value="today">Just started today</option>
                   <option value="days" selected>A few days</option>
@@ -468,7 +468,7 @@
 
           <div class="card">
             <div class="card-head">
-              <h3>Your Personalized Relief Plan</h3>
+              <h3 data-i18n="relief_title">Your Personalized Relief Plan</h3>
               <span class="badge" id="symptomSourceBadge">Ready</span>
             </div>
             <div id="symptomResults" class="symptom-results">
@@ -495,7 +495,7 @@
           <!-- Water Tracker Card -->
           <div class="card water-card">
             <div class="card-head">
-              <h3>Hydration Tracker</h3>
+              <h3 data-i18n="hydration_title">Hydration Tracker</h3>
               <span class="badge badge-info" id="waterStatusBadge">Keep going</span>
             </div>
             <div class="water-hero">
@@ -508,9 +508,9 @@
                 </div>
               </div>
               <div class="water-controls">
-                <button class="btn btn-primary btn-lg" id="btnAddWater">+1 Cup (250 ml)</button>
-                <button class="btn btn-secondary" id="btnAddTwoWater">+2 Cups (Bottle)</button>
-                <button class="btn btn-ghost" id="btnSubWater">−1 Cup</button>
+                <button class="btn btn-primary btn-lg" id="btnAddWater" data-i18n="btn_add_water1">+1 Cup (250 ml)</button>
+                <button class="btn btn-secondary" id="btnAddTwoWater" data-i18n="btn_add_water2">+2 Cups (Bottle)</button>
+                <button class="btn btn-ghost" id="btnSubWater" data-i18n="btn_sub_water">−1 Cup</button>
               </div>
             </div>
             <div class="water-cups-grid" id="waterCupsGrid"></div>
@@ -519,14 +519,14 @@
 
           <!-- Meal Logger Card -->
           <div class="card">
-            <h3>Log What You Ate</h3>
+            <h3 data-i18n="log_food_title">Log What You Ate</h3>
             <div class="form-grid">
               <div class="field field-full">
-                <label for="inputFoodText">Meal / Snack description</label>
+                <label for="inputFoodText" data-i18n="lbl_food_text">Meal / Snack description</label>
                 <input type="text" id="inputFoodText" placeholder="e.g., 2 eggs, avocado toast, black coffee OR grilled chicken salad" />
               </div>
               <div class="field">
-                <label for="inputMealType">Meal Type</label>
+                <label for="inputMealType" data-i18n="lbl_meal_type">Meal Type</label>
                 <select id="inputMealType">
                   <option value="Breakfast">Breakfast</option>
                   <option value="Lunch">Lunch</option>
@@ -535,7 +535,7 @@
                 </select>
               </div>
               <div class="field">
-                <label for="inputPortion">Portion Size</label>
+                <label for="inputPortion" data-i18n="lbl_portion">Portion Size</label>
                 <select id="inputPortion">
                   <option value="0.75">Small</option>
                   <option value="1" selected>Medium</option>
@@ -588,7 +588,7 @@
 
           <div class="card">
             <div class="card-head">
-              <h3>Healthy Habit Suggestions</h3>
+              <h3 data-i18n="habits_title">Healthy Habit Suggestions</h3>
               <button class="btn btn-secondary btn-sm" id="btnRefreshHabits">↻ Refresh Advice</button>
             </div>
             <div id="habitSuggestionsList" class="habit-list"></div>
@@ -679,11 +679,11 @@
 
             <div class="form-grid mt-16">
               <div class="field">
-                <label for="inputRepGoal">Target Reps</label>
+                <label for="inputRepGoal" data-i18n="lbl_rep_goal">Target Reps</label>
                 <input type="number" id="inputRepGoal" min="5" max="200" value="20" />
               </div>
               <div class="field">
-                <label for="inputVoiceCue">Audio Feedback</label>
+                <label for="inputVoiceCue" data-i18n="lbl_audio">Audio Feedback</label>
                 <select id="inputVoiceCue">
                   <option value="on" selected>Voice + Chime On</option>
                   <option value="chime">Chime Only</option>
@@ -694,22 +694,22 @@
 
             <div class="live-metrics mt-16">
               <div class="live-metric-box">
-                <span>Elapsed</span>
+                <span data-i18n="lbl_elapsed">Elapsed</span>
                 <strong id="exTimer">00:00</strong>
               </div>
               <div class="live-metric-box">
-                <span>Est. Burn</span>
+                <span data-i18n="lbl_burn">Est. Burn</span>
                 <strong id="exCalories">0 kcal</strong>
               </div>
               <div class="live-metric-box">
-                <span>Form Score</span>
+                <span data-i18n="lbl_form">Form Score</span>
                 <strong id="exFormScore">—</strong>
               </div>
             </div>
 
             <div class="mt-16">
               <div class="meter-label">
-                <span>Motion / Pose Activity Confidence</span>
+                <span data-i18n="lbl_confidence">Motion / Pose Activity Confidence</span>
                 <strong id="exConfidencePct">0%</strong>
               </div>
               <div class="mini-bar tall"><div class="mini-bar-fill prot" id="exConfidenceBar" style="width:0%"></div></div>
@@ -851,17 +851,17 @@
           <button class="btn btn-ghost btn-sm" id="btnCloseSettings">✕</button>
         </div>
         <p class="muted tiny">
-          VitalScope works completely out of the box in <strong>Smart Local Mode</strong> using built-in biomechanical formulas, nutrition databases, and live camera pose verification.
+          VitalScope works completely out of the box in <strong data-i18n="ai_local">Smart Local Mode</strong> using built-in biomechanical formulas, nutrition databases, and live camera pose verification.
           Add your Google Gemini API key below to upgrade 360° body analysis, symptom relief, and habit coaching with live multimodal Gemini reasoning.
         </p>
 
         <div class="field mt-16">
-          <label for="inputGeminiKey">Gemini API Key (stored only in your browser)</label>
+          <label for="inputGeminiKey" data-i18n="lbl_api_key">Gemini API Key (stored only in your browser)</label>
           <input type="password" id="inputGeminiKey" placeholder="AIza..." autocomplete="off" />
         </div>
 
         <div class="field mt-12">
-          <label for="inputGeminiModel">Gemini Model</label>
+          <label for="inputGeminiModel" data-i18n="lbl_model">Gemini Model</label>
           <select id="inputGeminiModel">
             <option value="gemini-helium">gemini-helium (Fast &amp; token-efficient)</option>
             <option value="gemini-4-neon">gemini-4-neon (Frontier intelligence)</option>
@@ -870,8 +870,8 @@
         </div>
 
         <div class="modal-actions mt-16">
-          <button class="btn btn-primary" id="btnSaveSettings">Save Settings</button>
-          <button class="btn btn-ghost" id="btnClearGeminiKey">Remove Key</button>
+          <button class="btn btn-primary" id="btnSaveSettings" data-i18n="btn_save_settings">Save Settings</button>
+          <button class="btn btn-ghost" id="btnClearGeminiKey" data-i18n="btn_remove_key">Remove Key</button>
         </div>
 
         <div class="disclaimer-box mt-16">
