@@ -8,17 +8,8 @@ A zero-build, privacy-first wellness web app that combines:
 4. **Live Camera Exercise Verifier** — Real-time motion-zone verification confirms you actually performed **Jumping Jacks**, **Bodyweight Squats**, **High Knees**, or **Shoulder Arm Raises**, complete with rep counter, confidence bar, audio chimes/voice cues, and a built-in **Demo Simulation** mode.
 
 ## Quick Start
-
-### Option A — Localhost server (recommended for camera access)
-Run in PowerShell:
-```powershell
-powershell -ExecutionPolicy Bypass -File .\start-server.ps1
-```
-Then open `http://localhost:8080` in Chrome or Edge.
-
-### Option B — Open directly
 Double-click `index.html` to open it in your browser. All features work locally using `localStorage` (note: some browsers require `http://localhost` for webcam permissions).
-
+Or go through this link https://spicy-chicken1113.github.io/aurafit-360/
 ## Optional Gemini API Upgrade
 
 VitalScope works out of the box in **Smart Local Mode**. Click the status pill in the top-right corner to add a Google Gemini API key (`gemini-helium`, `gemini-4-neon`, or `gemini-3.5-flash-lite`) for live multimodal 360° vision analysis, AI symptom relief, and meal macro estimation. Your key is stored only in your browser's `localStorage`.
