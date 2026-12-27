@@ -429,5 +429,12 @@ Return strictly JSON with keys:
     document.getElementById('btnAnalyzeBody').addEventListener('click', analyzeBody);
   }
 
-  window.AuraFit.Scanner = { init, renderStats };
+  function syncAll() {
+    syncInputsFromState();
+    renderAngleSlots();
+    renderOrbit(Number(document.getElementById('orbitSlider').value) || 0);
+    renderStats();
+  }
+
+  window.AuraFit.Scanner = { init, renderStats, syncAll };
 })();
