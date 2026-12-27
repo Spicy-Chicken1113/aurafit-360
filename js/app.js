@@ -155,6 +155,7 @@ window.AuraFit = window.AuraFit || {};
       btn.addEventListener('click', () => switchTab(btn.dataset.jump));
     });
 
+    if (window.AuraFit.Auth) window.AuraFit.Auth.init();
     initSettingsModal();
     applyTheme(window.AuraFit.Store.state.settings.theme || 'dark');
 
