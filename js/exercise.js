@@ -502,5 +502,5 @@ window.AuraFit = window.AuraFit || {};
     document.getElementById('btnSaveWorkout').addEventListener('click', saveWorkout);
   }
 
-  window.AuraFit.Exercise = { init, selectExercise, stopActive };
+  window.AuraFit.Exercise = { init, selectExercise, stopActive, renderHistory };
 })();
