@@ -7,12 +7,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
-<body>
-  <div class="app-shell">
-    <!-- Top Header / Navigation -->
-    <header class="topbar">
+<body class="no-sidebar">
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <div class="app-layout">
+    <!-- Left Sidebar (Logged-in Navigation) -->
+    <aside class="sidebar" id="appSidebar" aria-label="Sidebar navigation">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 36 36" fill="none">
@@ -23,11 +24,11 @@
         </div>
         <div>
           <span class="brand-title">Vital<span>Scope</span></span>
-          <span class="brand-sub" data-i18n="brand_sub">Body Intelligence &amp; Wellness Coach</span>
+          <span class="brand-sub" data-i18n="brand_sub">Body Intelligence &amp; Wellness</span>
         </div>
       </div>
 
-      <nav class="nav-tabs" id="mainNavTabs" role="tablist" aria-label="Main sections">
+      <nav class="sidebar-nav" id="mainNavTabs" role="tablist" aria-label="Main sections">
         <button class="nav-tab active" role="tab" aria-selected="true" data-tab="overview">
           <span class="nav-icon">◎</span><span data-i18n="nav_overview">Overview</span>
         </button>
@@ -43,35 +44,84 @@
         <button class="nav-tab" role="tab" aria-selected="false" data-tab="exercise">
           <span class="nav-icon">⚡</span><span data-i18n="nav_exercise">Exercise Cam</span>
         </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="leaderboard">
+          <span class="nav-icon">🏆</span><span data-i18n="nav_leaderboard">Leaderboard</span>
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="profile">
+          <span class="nav-icon">◯</span><span data-i18n="nav_profile">Profile</span>
+        </button>
       </nav>
 
-      <div class="topbar-actions">
-        <select class="lang-select" id="langSelect" aria-label="Language">
-          <option value="en">English</option>
-          <option value="ko">한국어</option>
-          <option value="es">Español</option>
-          <option value="ja">日本語</option>
-          <option value="zh">中文</option>
-        </select>
-        <button class="theme-btn" id="btnToggleTheme" type="button" title="Toggle light/dark mode">
-          <span id="themeIcon">☀</span>
-          <span id="themeLabel">Light</span>
-        </button>
-        <button class="ai-pill" id="btnOpenSettings" title="Configure Gemini API">
+      <div class="sidebar-footer">
+        <div class="sidebar-user" data-jump="profile" title="Open Profile">
+          <div class="sidebar-user-avatar" id="sidebarAvatar">U</div>
+          <div style="min-width:0;flex:1;">
+            <div class="sidebar-user-name" id="sidebarUserName">User</div>
+            <div class="tiny muted" data-i18n="nav_profile">Profile</div>
+          </div>
+        </div>
+        <div class="sidebar-controls-row">
+          <select class="lang-select" id="langSelect" aria-label="Language">
+            <option value="en">English</option>
+            <option value="ko">한국어</option>
+            <option value="es">Español</option>
+            <option value="ja">日本語</option>
+            <option value="zh">中文</option>
+          </select>
+          <button class="theme-btn" id="btnToggleTheme" type="button" title="Toggle light/dark mode">
+            <span id="themeIcon">☀</span>
+            <span id="themeLabel">Light</span>
+          </button>
+        </div>
+        <button class="ai-pill" id="btnOpenSettings" style="width:100%;justify-content:center;" title="Configure Gemini API">
           <span class="status-dot" id="aiStatusDot"></span>
           <span id="aiStatusLabel">Smart Local Mode</span>
         </button>
-        <button class="btn btn-secondary btn-sm" id="btnOpenAuth" type="button" data-i18n="btn_login">Log in</button>
-        <div class="user-chip hidden" id="userChip">
-          <span class="user-avatar" id="userAvatar">U</span>
-          <span class="user-chip-name" id="userChipName">User</span>
-          <button class="btn btn-ghost btn-sm" id="btnLogout" type="button" data-i18n="btn_logout">Log out</button>
-        </div>
+        <button class="btn btn-ghost btn-sm btn-block" id="btnLogout" type="button" data-i18n="btn_logout">Log out</button>
       </div>
-    </header>
+    </aside>
 
-    <!-- Main Content -->
-    <main class="main-content">
+    <!-- Content Area -->
+    <div class="content-wrap">
+      <!-- Mobile Header (Logged-in <= 920px) -->
+      <div class="mobile-bar">
+        <button class="btn btn-ghost btn-sm" id="btnMobileMenu" type="button">☰ Menu</button>
+        <span class="brand-title">Vital<span>Scope</span></span>
+        <div class="sidebar-user-avatar" id="userAvatar" style="width:30px;height:30px;font-size:0.8rem;cursor:pointer;" data-jump="profile">U</div>
+      </div>
+
+      <!-- Compact Guest Header (Logged-out only) -->
+      <header class="guest-topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none">
+              <circle cx="18" cy="18" r="16" stroke="#3d8b80" stroke-width="2.2" stroke-dasharray="6 3"/>
+              <circle cx="18" cy="11" r="3.5" fill="#3d8b80"/>
+              <path d="M11 26c1.5-5 4-7.5 7-7.5s5.5 2.5 7 7.5" stroke="#4a6e8c" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="brand-title">Vital<span>Scope</span></span>
+            <span class="brand-sub" data-i18n="brand_sub">Body Intelligence &amp; Wellness Coach</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <select class="lang-select" id="guestLangSelect" aria-label="Language">
+            <option value="en">English</option>
+            <option value="ko">한국어</option>
+            <option value="es">Español</option>
+            <option value="ja">日本語</option>
+            <option value="zh">中文</option>
+          </select>
+          <button class="theme-btn" id="btnGuestTheme" type="button">
+            <span id="guestThemeIcon">☀</span>
+          </button>
+          <button class="btn btn-primary btn-sm" id="btnOpenAuth" type="button" data-i18n="btn_login">Log in</button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="main-content">
       <!-- ==================== LOGGED-OUT LANDING VIEW ==================== -->
       <section id="landingView" class="landing-view hidden" aria-label="About VitalScope">
         <div class="landing-hero">
@@ -677,7 +727,88 @@
           </div>
         </div>
       </section>
+      <!-- ==================== LEADERBOARD TAB ==================== -->
+      <section class="tab-panel" id="tab-leaderboard" role="tabpanel">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="lb_title">Leaderboard</h2>
+            <p class="muted" data-i18n="lb_desc">See how your verified reps, completed workouts, and daily hydration compare with local accounts and community benchmarks.</p>
+          </div>
+          <div class="badge badge-good">Your Rank: <span id="lbMyRank">#1</span></div>
+        </div>
+        <div class="card">
+          <div class="chip-grid" style="margin-top:0;">
+            <button class="chip lb-filter-btn active" type="button" data-lb-metric="reps" data-i18n="lb_reps">Total Reps</button>
+            <button class="chip lb-filter-btn" type="button" data-lb-metric="workouts" data-i18n="lb_workouts">Workouts Completed</button>
+            <button class="chip lb-filter-btn" type="button" data-lb-metric="water" data-i18n="lb_water">Today's Hydration</button>
+          </div>
+          <div id="leaderboardList" class="lb-list"></div>
+        </div>
+      </section>
+
+      <!-- ==================== PROFILE TAB ==================== -->
+      <section class="tab-panel" id="tab-profile" role="tabpanel">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="prof_title">My Profile</h2>
+            <p class="muted" data-i18n="prof_desc">Manage your profile picture, display name, bio, and wellness goal.</p>
+          </div>
+        </div>
+        <div class="two-col" style="margin-top:0;">
+          <div class="card">
+            <h3 data-i18n="prof_picture">Profile Picture</h3>
+            <div class="profile-avatar-box mt-16">
+              <div class="profile-avatar-lg" id="profileAvatarPreview">U</div>
+              <div style="display:grid;gap:8px;">
+                <label class="btn btn-primary file-btn">
+                  <span data-i18n="prof_upload">Upload Photo</span>
+                  <input type="file" id="inputAvatarUpload" accept="image/*" hidden />
+                </label>
+                <button class="btn btn-ghost btn-sm" id="btnRemoveAvatar" type="button" data-i18n="prof_remove">Remove Photo</button>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="field">
+              <label for="profDisplayName" data-i18n="auth_name">Name</label>
+              <input type="text" id="profDisplayName" placeholder="Your name" />
+            </div>
+            <div class="field mt-12">
+              <label data-i18n="auth_email">Email</label>
+              <div class="tiny muted" id="profEmail" style="padding:8px 0;">—</div>
+            </div>
+            <div class="field mt-12">
+              <label for="profGoal" data-i18n="prof_goal">Primary Goal</label>
+              <select id="profGoal">
+                <option value="maintain">Maintain healthy balance</option>
+                <option value="lose_fat">Healthy fat loss</option>
+                <option value="build_muscle">Build lean muscle</option>
+                <option value="mobility">Posture &amp; mobility</option>
+                <option value="energy">Better sleep &amp; energy</option>
+              </select>
+            </div>
+            <div class="field mt-12">
+              <label for="profBio" data-i18n="prof_bio">Short Bio / Status</label>
+              <textarea id="profBio" rows="2" placeholder="e.g., Aiming for 50 jumping jacks every day!"></textarea>
+            </div>
+            <button class="btn btn-primary btn-block mt-16" id="btnSaveProfile" type="button" data-i18n="btn_save_settings">Save Settings</button>
+          </div>
+          <div class="card">
+            <h3 data-i18n="prof_stats">My Progress Snapshot</h3>
+            <div class="stats-grid" style="grid-template-columns:1fr 1fr;margin-top:14px;">
+              <div class="stat-tile"><span>Total Verified Reps</span><strong id="profStatReps">0</strong></div>
+              <div class="stat-tile"><span>Workouts Saved</span><strong id="profStatWorkouts">0</strong></div>
+              <div class="stat-tile"><span>Today's Hydration</span><strong id="profStatWater">0 cups</strong></div>
+              <div class="stat-tile"><span>Current BMI</span><strong id="profStatBmi">—</strong></div>
+            </div>
+            <p class="tiny muted mt-16">
+              Your profile picture and details are saved inside your account in this browser and automatically appear in the sidebar and leaderboard.
+            </p>
+          </div>
+        </div>
+      </section>
     </main>
+    </div><!-- /.content-wrap -->
+  </div><!-- /.app-layout -->
 
     <!-- Auth Modal (Login / Sign Up) -->
     <div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
@@ -751,18 +882,19 @@
 
     <!-- Toast Container -->
     <div class="toast-container" id="toastContainer" aria-live="polite"></div>
-  </div>
 
   <!-- Scripts (classic order so file:// and http://localhost both work cleanly) -->
-  <script src="js/state.js?v=5"></script>
-  <script src="js/i18n.js?v=5"></script>
-  <script src="js/auth.js?v=5"></script>
-  <script src="js/metrics.js?v=5"></script>
-  <script src="js/gemini.js?v=5"></script>
-  <script src="js/scanner.js?v=5"></script>
-  <script src="js/symptoms.js?v=5"></script>
-  <script src="js/nutrition.js?v=5"></script>
-  <script src="js/exercise.js?v=5"></script>
-  <script src="js/app.js?v=5"></script>
+  <script src="js/state.js?v=6"></script>
+  <script src="js/i18n.js?v=6"></script>
+  <script src="js/auth.js?v=6"></script>
+  <script src="js/metrics.js?v=6"></script>
+  <script src="js/gemini.js?v=6"></script>
+  <script src="js/scanner.js?v=6"></script>
+  <script src="js/symptoms.js?v=6"></script>
+  <script src="js/nutrition.js?v=6"></script>
+  <script src="js/exercise.js?v=6"></script>
+  <script src="js/profile.js?v=6"></script>
+  <script src="js/leaderboard.js?v=6"></script>
+  <script src="js/app.js?v=6"></script>
 </body>
 </html>
