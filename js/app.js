@@ -16,15 +16,37 @@ window.AuraFit = window.AuraFit || {};
     if (tabId === 'overview') refreshOverview();
   }
 
+  function updateThemeButton() {
+    const theme = window.AuraFit.Store.state.settings.theme || 'dark';
+    const icon = document.getElementById('themeIcon');
+    const label = document.getElementById('themeLabel');
+    if (icon) icon.textContent = theme === 'light' ? '☾' : '☀';
+    if (label) {
+      label.textContent = window.AuraFit.I18n
+        ? window.AuraFit.I18n.t(theme === 'light' ? 'theme_dark' : 'theme_light')
+        : (theme === 'light' ? 'Dark' : 'Light');
+    }
+  }
+
+  function applyTheme(theme) {
+    const target = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', target);
+    window.AuraFit.Store.state.settings.theme = target;
+    window.AuraFit.Store.save();
+    updateThemeButton();
+    refreshOverview();
+  }
+
   function updateAiStatusBadge() {
     const dot = document.getElementById('aiStatusDot');
     const label = document.getElementById('aiStatusLabel');
+    const t = window.AuraFit.I18n ? window.AuraFit.I18n.t : (k) => k;
     if (window.AuraFit.Gemini.isConfigured()) {
       dot.classList.add('connected');
-      label.textContent = 'Gemini AI Connected';
+      label.textContent = t('ai_connected');
     } else {
       dot.classList.remove('connected');
-      label.textContent = 'Smart Local Mode';
+      label.textContent = t('ai_local');
     }
   }
 
@@ -46,7 +68,7 @@ window.AuraFit = window.AuraFit || {};
     const arc = document.getElementById('overviewBmiArc');
     const pct = Math.max(0.08, Math.min(1, (m.bmi - 14) / 22));
     arc.style.strokeDashoffset = String(Math.round(465 * (1 - pct)));
-    arc.style.stroke = m.category === 'Healthy' ? '#2dd4bf' : m.category === 'Underweight' ? '#38bdf8' : m.category === 'Overweight' ? '#f59e0b' : '#fb7185';
+    arc.style.stroke = m.category === 'Healthy' ? '#3d8b80' : m.category === 'Underweight' ? '#4b7ea3' : m.category === 'Overweight' ? '#b58335' : '#a85662';
 
     // KPI Cards
     const bf = state.lastBodyAnalysis?.bodyFatPct || m.bodyFatPct;
@@ -134,6 +156,29 @@ window.AuraFit = window.AuraFit || {};
     });
 
     initSettingsModal();
+    applyTheme(window.AuraFit.Store.state.settings.theme || 'dark');
+
+    const themeBtn = document.getElementById('btnToggleTheme');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const current = window.AuraFit.Store.state.settings.theme || 'dark';
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      });
+    }
+
+    const langSelect = document.getElementById('langSelect');
+    const savedLang = window.AuraFit.Store.state.settings.lang || 'en';
+    if (langSelect) {
+      langSelect.value = savedLang;
+      langSelect.addEventListener('change', (e) => {
+        const nextLang = e.target.value;
+        window.AuraFit.Store.state.settings.lang = nextLang;
+        window.AuraFit.Store.save();
+        if (window.AuraFit.I18n) window.AuraFit.I18n.applyLanguage(nextLang);
+      });
+    }
+    if (window.AuraFit.I18n) window.AuraFit.I18n.applyLanguage(savedLang);
+
     updateAiStatusBadge();
 
     window.AuraFit.Scanner.init();
@@ -143,7 +188,7 @@ window.AuraFit = window.AuraFit || {};
     refreshOverview();
   }
 
-  window.AuraFit.App = { init, switchTab, refreshOverview };
+  window.AuraFit.App = { init, switchTab, refreshOverview, applyTheme, updateThemeButton, updateAiStatusBadge };
 
   document.addEventListener('DOMContentLoaded', init);
 })();
