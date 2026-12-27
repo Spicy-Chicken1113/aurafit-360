@@ -188,21 +188,21 @@ window.AuraFit = window.AuraFit || {};
     ctx.clearRect(0, 0, w, h);
 
     // Subtle framing guide box
-    ctx.strokeStyle = energy.total > 0.25 ? 'rgba(52, 211, 153, 0.8)' : 'rgba(45, 212, 191, 0.45)';
+    ctx.strokeStyle = energy.total > 0.25 ? 'rgba(90, 158, 128, 0.85)' : 'rgba(96, 148, 140, 0.5)';
     ctx.lineWidth = 2;
     ctx.setLineDash([8, 6]);
     ctx.strokeRect(w * 0.18, h * 0.08, w * 0.64, h * 0.84);
     ctx.setLineDash([]);
 
-    // Active motion glow zones for arms (upper sides) and legs (lower)
-    const upperAlpha = Math.min(0.45, energy.upper * 0.65);
-    const lowerAlpha = Math.min(0.45, energy.lower * 0.65);
+    // Active motion zones for arms and legs (muted tones)
+    const upperAlpha = Math.min(0.32, energy.upper * 0.45);
+    const lowerAlpha = Math.min(0.32, energy.lower * 0.45);
 
-    ctx.fillStyle = `rgba(45, 212, 191, ${upperAlpha})`;
+    ctx.fillStyle = `rgba(61, 139, 128, ${upperAlpha})`;
     ctx.fillRect(0, 0, w * 0.35, h * 0.45);
     ctx.fillRect(w * 0.65, 0, w * 0.35, h * 0.45);
 
-    ctx.fillStyle = `rgba(56, 189, 248, ${lowerAlpha})`;
+    ctx.fillStyle = `rgba(75, 126, 163, ${lowerAlpha})`;
     ctx.fillRect(w * 0.12, h * 0.55, w * 0.76, h * 0.45);
 
     // Labels
@@ -252,12 +252,11 @@ window.AuraFit = window.AuraFit || {};
     }
 
     const isOpen = cycle > 0.7;
-    const strokeCol = isOpen ? '#34d399' : '#2dd4bf';
+    const strokeCol = isOpen ? '#6eb392' : '#8cbab2';
     ctx.strokeStyle = strokeCol;
     ctx.lineWidth = 5;
     ctx.lineCap = 'round';
-    ctx.shadowColor = strokeCol;
-    ctx.shadowBlur = 12;
+    ctx.shadowBlur = 0;
 
     // Head
     ctx.beginPath(); ctx.arc(cx, headY, 20, 0, Math.PI * 2); ctx.stroke();
