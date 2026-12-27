@@ -9,6 +9,21 @@ window.AuraFit = window.AuraFit || {};
       nav_symptoms: 'Symptoms',
       nav_nutrition: 'Food & Water',
       nav_exercise: 'Exercise Cam',
+      nav_leaderboard: 'Leaderboard',
+      nav_profile: 'Profile',
+      lb_title: 'Leaderboard',
+      lb_desc: 'See how your verified reps, completed workouts, and daily hydration compare with local accounts and community benchmarks.',
+      lb_reps: 'Total Reps',
+      lb_workouts: 'Workouts Completed',
+      lb_water: "Today's Hydration",
+      prof_title: 'My Profile',
+      prof_desc: 'Manage your profile picture, display name, bio, and wellness goal.',
+      prof_picture: 'Profile Picture',
+      prof_upload: 'Upload Photo',
+      prof_remove: 'Remove Photo',
+      prof_goal: 'Primary Goal',
+      prof_bio: 'Short Bio / Status',
+      prof_stats: 'My Progress Snapshot',
       ai_local: 'Smart Local Mode',
       ai_connected: 'Gemini AI Connected',
       theme_light: 'Light',
@@ -127,6 +142,21 @@ window.AuraFit = window.AuraFit || {};
       nav_symptoms: '증상 & 해결',
       nav_nutrition: '식단 & 수분',
       nav_exercise: '운동 카메라',
+      nav_leaderboard: '리더보드',
+      nav_profile: '프로필',
+      lb_title: '리더보드',
+      lb_desc: '인증된 운동 횟수, 완료한 세션, 오늘의 수분 섭취량을 비교해보세요.',
+      lb_reps: '누적 횟수',
+      lb_workouts: '완료한 운동',
+      lb_water: '오늘 수분 섭취',
+      prof_title: '내 프로필',
+      prof_desc: '프로필 사진, 이름, 소개, 건강 목표를 관리하세요.',
+      prof_picture: '프로필 사진',
+      prof_upload: '사진 업로드',
+      prof_remove: '사진 삭제',
+      prof_goal: '주요 목표',
+      prof_bio: '한 줄 소개',
+      prof_stats: '나의 진행 요약',
       ai_local: '로컬 스마트 모드',
       ai_connected: 'Gemini AI 연결됨',
       theme_light: '라이트',
@@ -572,6 +602,8 @@ window.AuraFit = window.AuraFit || {};
     });
     const sel = document.getElementById('langSelect');
     if (sel && sel.value !== target) sel.value = target;
+    const gsel = document.getElementById('guestLangSelect');
+    if (gsel && gsel.value !== target) gsel.value = target;
     if (window.AuraFit.App?.updateAiStatusBadge) window.AuraFit.App.updateAiStatusBadge();
     if (window.AuraFit.App?.updateThemeButton) window.AuraFit.App.updateThemeButton();
     if (window.AuraFit.Auth?.updateHeader) window.AuraFit.Auth.updateHeader();
