@@ -93,7 +93,18 @@ window.AuraFit = window.AuraFit || {};
       lbl_api_key: 'Gemini API Key (stored only in your browser)',
       lbl_model: 'Gemini Model',
       btn_save_settings: 'Save Settings',
-      btn_remove_key: 'Remove Key'
+      btn_remove_key: 'Remove Key',
+      btn_login: 'Log in',
+      btn_logout: 'Log out',
+      auth_title: 'Account Login / Sign Up',
+      auth_tab_login: 'Log In',
+      auth_tab_signup: 'Sign Up',
+      auth_login: 'Log In',
+      auth_signup: 'Create Account',
+      auth_name: 'Name',
+      auth_email: 'Email',
+      auth_password: 'Password',
+      auth_note: 'Accounts are stored locally in this browser with salted SHA-256 hashing. Each account keeps its own private BMI, 360° scans, food, water, and workout history.'
     },
     ko: {
       brand_sub: '바디 인텔리전스 & 웰니스 코치',
@@ -186,7 +197,18 @@ window.AuraFit = window.AuraFit || {};
       lbl_api_key: 'Gemini API 키 (브라우저에만 저장됨)',
       lbl_model: 'Gemini 모델',
       btn_save_settings: '설정 저장',
-      btn_remove_key: '키 삭제'
+      btn_remove_key: '키 삭제',
+      btn_login: '로그인',
+      btn_logout: '로그아웃',
+      auth_title: '계정 로그인 / 회원가입',
+      auth_tab_login: '로그인',
+      auth_tab_signup: '회원가입',
+      auth_login: '로그인',
+      auth_signup: '계정 만들기',
+      auth_name: '이름',
+      auth_email: '이메일',
+      auth_password: '비밀번호',
+      auth_note: '계정은 솔트 SHA-256 해시로 이 브라우저에만 안전하게 저장되며, 계정마다 BMI·360° 스캔·식단·수분·운동 기록이 따로 관리됩니다.'
     },
     es: {
       brand_sub: 'Inteligencia Corporal y Bienestar',
@@ -279,7 +301,18 @@ window.AuraFit = window.AuraFit || {};
       lbl_api_key: 'Clave API de Gemini (solo en tu navegador)',
       lbl_model: 'Modelo Gemini',
       btn_save_settings: 'Guardar',
-      btn_remove_key: 'Eliminar clave'
+      btn_remove_key: 'Eliminar clave',
+      btn_login: 'Iniciar sesión',
+      btn_logout: 'Cerrar sesión',
+      auth_title: 'Cuenta / Iniciar sesión',
+      auth_tab_login: 'Iniciar sesión',
+      auth_tab_signup: 'Registrarse',
+      auth_login: 'Iniciar sesión',
+      auth_signup: 'Crear cuenta',
+      auth_name: 'Nombre',
+      auth_email: 'Correo electrónico',
+      auth_password: 'Contraseña',
+      auth_note: 'Las cuentas se guardan localmente en este navegador con hash SHA-256 y cada una mantiene sus propios datos.'
     },
     ja: {
       brand_sub: 'ボディインテリジェンス＆ウェルネス',
@@ -372,7 +405,18 @@ window.AuraFit = window.AuraFit || {};
       lbl_api_key: 'Gemini APIキー (ブラウザ内保存)',
       lbl_model: 'モデル',
       btn_save_settings: '保存',
-      btn_remove_key: '削除'
+      btn_remove_key: '削除',
+      btn_login: 'ログイン',
+      btn_logout: 'ログアウト',
+      auth_title: 'ログイン / アカウント作成',
+      auth_tab_login: 'ログイン',
+      auth_tab_signup: '新規登録',
+      auth_login: 'ログイン',
+      auth_signup: 'アカウント作成',
+      auth_name: '名前',
+      auth_email: 'メール',
+      auth_password: 'パスワード',
+      auth_note: 'アカウントはこのブラウザ内にSHA-256ハッシュで保存され、各ユーザーのデータが個別に管理されます。'
     },
     zh: {
       brand_sub: '身体数据与健康习惯教练',
@@ -465,7 +509,18 @@ window.AuraFit = window.AuraFit || {};
       lbl_api_key: 'Gemini API 密钥 (仅保存在浏览器)',
       lbl_model: '模型',
       btn_save_settings: '保存设置',
-      btn_remove_key: '移除密钥'
+      btn_remove_key: '移除密钥',
+      btn_login: '登录',
+      btn_logout: '退出登录',
+      auth_title: '账户登录 / 注册',
+      auth_tab_login: '登录',
+      auth_tab_signup: '注册',
+      auth_login: '登录',
+      auth_signup: '创建账户',
+      auth_name: '姓名',
+      auth_email: '邮箱',
+      auth_password: '密码',
+      auth_note: '账户通过加盐 SHA-256 哈希仅保存在当前浏览器中，每个账户拥有独立的身体数据与记录。'
     }
   };
 
@@ -491,6 +546,7 @@ window.AuraFit = window.AuraFit || {};
     if (sel && sel.value !== target) sel.value = target;
     if (window.AuraFit.App?.updateAiStatusBadge) window.AuraFit.App.updateAiStatusBadge();
     if (window.AuraFit.App?.updateThemeButton) window.AuraFit.App.updateThemeButton();
+    if (window.AuraFit.Auth?.updateHeader) window.AuraFit.Auth.updateHeader();
   }
 
   window.AuraFit.I18n = { t, getLang, applyLanguage, LANGUAGES: Object.keys(TRANSLATIONS) };
