@@ -1,4 +1,4 @@
-# AuraFit 360
+# VitalScope
 
 A zero-build, privacy-first wellness web app that combines:
 
@@ -21,4 +21,4 @@ Double-click `index.html` to open it in your browser. All features work locally 
 
 ## Optional Gemini API Upgrade
 
-AuraFit 360 works out of the box in **Smart Local Mode**. Click the status pill in the top-right corner to add a Google Gemini API key (`gemini-helium`, `gemini-4-neon`, or `gemini-3.5-flash-lite`) for live multimodal 360° vision analysis, AI symptom relief, and meal macro estimation. Your key is stored only in your browser's `localStorage`.
+VitalScope works out of the box in **Smart Local Mode**. Click the status pill in the top-right corner to add a Google Gemini API key (`gemini-helium`, `gemini-4-neon`, or `gemini-3.5-flash-lite`) for live multimodal 360° vision analysis, AI symptom relief, and meal macro estimation. Your key is stored only in your browser's `localStorage`.
