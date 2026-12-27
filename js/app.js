@@ -13,14 +13,22 @@ window.AuraFit = window.AuraFit || {};
     if (tabId !== 'exercise' && window.AuraFit.Exercise) {
       window.AuraFit.Exercise.stopActive();
     }
+    const sb = document.getElementById('appSidebar');
+    const bd = document.getElementById('sidebarBackdrop');
+    if (sb) sb.classList.remove('open');
+    if (bd) bd.classList.remove('show');
     if (tabId === 'overview') refreshOverview();
+    if (tabId === 'profile' && window.AuraFit.Profile) window.AuraFit.Profile.renderProfilePage();
+    if (tabId === 'leaderboard' && window.AuraFit.Leaderboard) window.AuraFit.Leaderboard.render();
   }
 
   function updateThemeButton() {
     const theme = window.AuraFit.Store.state.settings.theme || 'dark';
     const icon = document.getElementById('themeIcon');
+    const guestIcon = document.getElementById('guestThemeIcon');
     const label = document.getElementById('themeLabel');
     if (icon) icon.textContent = theme === 'light' ? '☾' : '☀';
+    if (guestIcon) guestIcon.textContent = theme === 'light' ? '☾' : '☀';
     if (label) {
       label.textContent = window.AuraFit.I18n
         ? window.AuraFit.I18n.t(theme === 'light' ? 'theme_dark' : 'theme_light')
@@ -160,25 +168,40 @@ window.AuraFit = window.AuraFit || {};
     applyTheme(window.AuraFit.Store.state.settings.theme || 'dark');
 
     const themeBtn = document.getElementById('btnToggleTheme');
-    if (themeBtn) {
-      themeBtn.addEventListener('click', () => {
-        const current = window.AuraFit.Store.state.settings.theme || 'dark';
-        applyTheme(current === 'dark' ? 'light' : 'dark');
-      });
-    }
+    const guestThemeBtn = document.getElementById('btnGuestTheme');
+    const toggleThemeFn = () => {
+      const current = window.AuraFit.Store.state.settings.theme || 'dark';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    };
+    if (themeBtn) themeBtn.addEventListener('click', toggleThemeFn);
+    if (guestThemeBtn) guestThemeBtn.addEventListener('click', toggleThemeFn);
 
     const langSelect = document.getElementById('langSelect');
+    const guestLangSelect = document.getElementById('guestLangSelect');
     const savedLang = window.AuraFit.Store.state.settings.lang || 'en';
-    if (langSelect) {
-      langSelect.value = savedLang;
-      langSelect.addEventListener('change', (e) => {
-        const nextLang = e.target.value;
-        window.AuraFit.Store.state.settings.lang = nextLang;
-        window.AuraFit.Store.save();
-        if (window.AuraFit.I18n) window.AuraFit.I18n.applyLanguage(nextLang);
+    const onLangChange = (e) => {
+      const nextLang = e.target.value;
+      window.AuraFit.Store.state.settings.lang = nextLang;
+      window.AuraFit.Store.save();
+      if (window.AuraFit.I18n) window.AuraFit.I18n.applyLanguage(nextLang);
+    };
+    if (langSelect) { langSelect.value = savedLang; langSelect.addEventListener('change', onLangChange); }
+    if (guestLangSelect) { guestLangSelect.value = savedLang; guestLangSelect.addEventListener('change', onLangChange); }
+    if (window.AuraFit.I18n) window.AuraFit.I18n.applyLanguage(savedLang);
+
+    const mobileBtn = document.getElementById('btnMobileMenu');
+    const backdrop = document.getElementById('sidebarBackdrop');
+    const sidebar = document.getElementById('appSidebar');
+    if (mobileBtn && sidebar && backdrop) {
+      mobileBtn.addEventListener('click', () => {
+        sidebar.classList.toggle('open');
+        backdrop.classList.toggle('show');
+      });
+      backdrop.addEventListener('click', () => {
+        sidebar.classList.remove('open');
+        backdrop.classList.remove('show');
       });
     }
-    if (window.AuraFit.I18n) window.AuraFit.I18n.applyLanguage(savedLang);
 
     updateAiStatusBadge();
 
@@ -186,6 +209,8 @@ window.AuraFit = window.AuraFit || {};
     window.AuraFit.Symptoms.init();
     window.AuraFit.Nutrition.init();
     window.AuraFit.Exercise.init();
+    if (window.AuraFit.Profile) window.AuraFit.Profile.init();
+    if (window.AuraFit.Leaderboard) window.AuraFit.Leaderboard.init();
     refreshOverview();
   }
 
