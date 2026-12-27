@@ -64,18 +64,22 @@ window.AuraFit = window.AuraFit || {};
     const session = getSession();
     const loggedIn = Boolean(session && session.email);
     const landing = document.getElementById('landingView');
-    const navTabs = document.getElementById('mainNavTabs');
     const panels = document.querySelectorAll('.tab-panel');
+
+    document.body.classList.toggle('has-sidebar', loggedIn);
+    document.body.classList.toggle('no-sidebar', !loggedIn);
 
     if (loggedIn) {
       if (landing) landing.classList.add('hidden');
-      if (navTabs) navTabs.classList.remove('hidden');
       const activeTab = document.querySelector('.nav-tab.active')?.dataset.tab || 'overview';
       panels.forEach(p => p.classList.toggle('active', p.id === 'tab-' + activeTab));
     } else {
       if (window.AuraFit.Exercise?.stopActive) window.AuraFit.Exercise.stopActive();
+      const sb = document.getElementById('appSidebar');
+      const bd = document.getElementById('sidebarBackdrop');
+      if (sb) sb.classList.remove('open');
+      if (bd) bd.classList.remove('show');
       if (landing) landing.classList.remove('hidden');
-      if (navTabs) navTabs.classList.add('hidden');
       panels.forEach(p => p.classList.remove('active'));
     }
   }
@@ -135,6 +139,8 @@ window.AuraFit = window.AuraFit || {};
     if (window.AuraFit.Scanner) window.AuraFit.Scanner.syncAll && window.AuraFit.Scanner.syncAll();
     if (window.AuraFit.Nutrition) window.AuraFit.Nutrition.renderAll();
     if (window.AuraFit.Exercise) window.AuraFit.Exercise.renderHistory && window.AuraFit.Exercise.renderHistory();
+    if (window.AuraFit.Profile) window.AuraFit.Profile.renderProfilePage();
+    if (window.AuraFit.Leaderboard) window.AuraFit.Leaderboard.render();
     if (window.AuraFit.App) window.AuraFit.App.refreshOverview();
     updateHeader();
   }
