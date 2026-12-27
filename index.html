@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AuraFit 360 — AI Body Stats, Relief, Habits &amp; Live Exercise Coach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header / Navigation -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="16" stroke="url(#gradBrand)" stroke-width="2.5" stroke-dasharray="6 3"/>
+            <circle cx="18" cy="11" r="3.5" fill="#2dd4bf"/>
+            <path d="M11 26c1.5-5 4-7.5 7-7.5s5.5 2.5 7 7.5" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="gradBrand" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#2dd4bf"/>
+                <stop offset="1" stop-color="#38bdf8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">AuraFit <span>360</span></span>
+          <span class="brand-sub">Body Intelligence &amp; Wellness Coach</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Main sections">
+        <button class="nav-tab active" role="tab" aria-selected="true" data-tab="overview">
+          <span class="nav-icon">◎</span><span>Overview</span>
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="scanner">
+          <span class="nav-icon">↻</span><span>360° Body Scan</span>
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="symptoms">
+          <span class="nav-icon">✦</span><span>Symptoms</span>
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="nutrition">
+          <span class="nav-icon">💧</span><span>Food &amp; Water</span>
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="exercise">
+          <span class="nav-icon">⚡</span><span>Exercise Cam</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="ai-pill" id="btnOpenSettings" title="Configure Gemini API">
+          <span class="status-dot" id="aiStatusDot"></span>
+          <span id="aiStatusLabel">Smart Local Mode</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- ==================== OVERVIEW TAB ==================== -->
+      <section class="tab-panel active" id="tab-overview" role="tabpanel">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="eyebrow">PERSONAL WELLNESS DASHBOARD</span>
+            <h1>Your 360° body stats, relief plan &amp; live workout coach.</h1>
+            <p class="muted">
+              Scan your posture and proportions across 4 angles, log symptoms for actionable relief,
+              track meals &amp; water for smart habit suggestions, and verify jumping jacks live with your camera.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-jump="scanner">Start 360° Scan</button>
+              <button class="btn btn-secondary" data-jump="exercise">Launch Exercise Cam</button>
+              <button class="btn btn-ghost" data-jump="nutrition">Log Food / Water</button>
+            </div>
+          </div>
+          <div class="hero-gauge-wrap">
+            <div class="bmi-ring" id="overviewBmiRing">
+              <svg viewBox="0 0 180 180">
+                <circle class="ring-track" cx="90" cy="90" r="74"></circle>
+                <circle class="ring-fill" id="overviewBmiArc" cx="90" cy="90" r="74"></circle>
+              </svg>
+              <div class="ring-center">
+                <span class="ring-label">BMI</span>
+                <strong class="ring-value" id="overviewBmiValue">22.5</strong>
+                <span class="badge badge-good" id="overviewBmiCat">Healthy</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI Row -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-head">
+              <span>Est. Body Fat</span>
+              <span class="kpi-tag">360° + Formula</span>
+            </div>
+            <div class="kpi-value" id="kpiBodyFat">18.4%</div>
+            <div class="kpi-foot muted" id="kpiBodyShape">Balanced / Athletic</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-head">
+              <span>Daily Water</span>
+              <span class="kpi-tag" id="kpiWaterTargetTag">Target 10 cups</span>
+            </div>
+            <div class="kpi-value"><span id="kpiWaterCups">0</span> <small>/ <span id="kpiWaterGoal">10</span> cups</small></div>
+            <div class="mini-bar"><div class="mini-bar-fill water" id="kpiWaterBar" style="width:0%"></div></div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-head">
+              <span>Today's Calories</span>
+              <span class="kpi-tag" id="kpiTdeeTag">TDEE 2,250</span>
+            </div>
+            <div class="kpi-value"><span id="kpiCalories">0</span> <small>kcal</small></div>
+            <div class="mini-bar"><div class="mini-bar-fill cal" id="kpiCalBar" style="width:0%"></div></div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-head">
+              <span>Verified Reps Today</span>
+              <span class="kpi-tag">Camera Verified</span>
+            </div>
+            <div class="kpi-value" id="kpiRepsToday">0</div>
+            <div class="kpi-foot muted" id="kpiWorkoutTime">0 min active</div>
+          </div>
+        </div>
+
+        <!-- Two Column Summary -->
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">
+              <h3>Smart Habit Priorities for You</h3>
+              <button class="btn btn-link" data-jump="nutrition">View all →</button>
+            </div>
+            <div id="overviewHabits" class="habit-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Recent Activity &amp; Scans</h3>
+              <button class="btn btn-link" data-jump="scanner">Update stats →</button>
+            </div>
+            <div id="overviewTimeline" class="timeline-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 360° BODY SCAN TAB ==================== -->
+      <section class="tab-panel" id="tab-scanner" role="tabpanel">
+        <div class="section-header">
+          <div>
+            <h2>360° Body Scanner &amp; Composition Stats</h2>
+            <p class="muted">Enter your height &amp; weight, then provide 4 views (Front, Right, Back, Left) via camera or upload a 360° video/photos.</p>
+          </div>
+          <div class="unit-toggle" role="group" aria-label="Units">
+            <button class="unit-btn active" data-unit="metric">Metric (cm / kg)</button>
+            <button class="unit-btn" data-unit="imperial">Imperial (ft / lb)</button>
+          </div>
+        </div>
+
+        <div class="scanner-grid">
+          <!-- Left: Measurements + Capture -->
+          <div class="card">
+            <h3>1. Your Baseline Measurements</h3>
+            <div class="form-grid">
+              <div class="field" id="heightMetricWrap">
+                <label for="inputHeightCm">Height (cm)</label>
+                <input type="number" id="inputHeightCm" min="100" max="240" step="0.5" value="175" />
+              </div>
+              <div class="field hidden" id="heightImperialWrap">
+                <label>Height (ft / in)</label>
+                <div class="inline-inputs">
+                  <input type="number" id="inputHeightFt" min="3" max="8" value="5" placeholder="ft" />
+                  <input type="number" id="inputHeightIn" min="0" max="11" value="9" placeholder="in" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="inputWeight" id="labelWeight">Weight (kg)</label>
+                <input type="number" id="inputWeight" min="25" max="300" step="0.1" value="69" />
+              </div>
+              <div class="field">
+                <label for="inputAge">Age</label>
+                <input type="number" id="inputAge" min="13" max="110" value="28" />
+              </div>
+              <div class="field">
+                <label for="inputSex">Biological Sex</label>
+                <select id="inputSex">
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                  <option value="other">Prefer not to say</option>
+                </select>
+              </div>
+              <div class="field field-full">
+                <label for="inputActivity">Activity Level</label>
+                <select id="inputActivity">
+                  <option value="1.2">Sedentary (desk job, little exercise)</option>
+                  <option value="1.375" selected>Lightly active (1–3 days/week)</option>
+                  <option value="1.55">Moderately active (3–5 days/week)</option>
+                  <option value="1.725">Very active (6–7 days/week)</option>
+                  <option value="1.9">Athlete / physical job</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="card-head">
+              <h3>2. Provide Your 360° Body View</h3>
+              <span class="badge" id="scanCountBadge">0 / 4 angles</span>
+            </div>
+
+            <div class="capture-modes">
+              <button class="btn btn-primary" id="btnStartScanCam">📷 Guided 360° Camera</button>
+              <label class="btn btn-secondary file-btn">
+                🎬 Upload 360° Video
+                <input type="file" id="inputVideo360" accept="video/*" hidden />
+              </label>
+              <label class="btn btn-secondary file-btn">
+                🖼 Upload Photos (1–4)
+                <input type="file" id="inputPhotos360" accept="image/*" multiple hidden />
+              </label>
+              <button class="btn btn-ghost" id="btnClearScans">Reset Views</button>
+            </div>
+
+            <!-- Live Guided Camera Box -->
+            <div class="scan-cam-box hidden" id="scanCamBox">
+              <video id="scanVideo" autoplay playsinline muted></video>
+              <div class="scan-silhouette-overlay" aria-hidden="true">
+                <svg viewBox="0 0 200 320" fill="none">
+                  <ellipse cx="100" cy="48" rx="22" ry="28" stroke="rgba(45,212,191,0.85)" stroke-width="2" stroke-dasharray="6 4"/>
+                  <path d="M62 110 C62 88, 138 88, 138 110 L146 205 L126 205 L122 295 L103 295 L100 220 L97 295 L78 295 L74 205 L54 205 Z" stroke="rgba(45,212,191,0.75)" stroke-width="2" stroke-dasharray="6 4"/>
+                </svg>
+              </div>
+              <div class="scan-cam-hud">
+                <span class="cam-angle-pill" id="camAnglePrompt">Stand centered — Front View</span>
+                <span class="countdown-big hidden" id="scanCountdown">3</span>
+                <div class="cam-hud-buttons">
+                  <button class="btn btn-primary" id="btnCaptureGuided">Capture Angle (3s Timer)</button>
+                  <button class="btn btn-ghost" id="btnStopScanCam">Close Camera</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 Angle Thumbnails -->
+            <div class="angle-slots" id="angleSlots">
+              <div class="angle-slot" data-angle="front"><span class="slot-label">Front</span><span class="slot-hint">0°</span></div>
+              <div class="angle-slot" data-angle="right"><span class="slot-label">Right Side</span><span class="slot-hint">90°</span></div>
+              <div class="angle-slot" data-angle="back"><span class="slot-label">Back</span><span class="slot-hint">180°</span></div>
+              <div class="angle-slot" data-angle="left"><span class="slot-label">Left Side</span><span class="slot-hint">270°</span></div>
+            </div>
+
+            <button class="btn btn-primary btn-block btn-lg" id="btnAnalyzeBody">
+              Analyze 360° Body &amp; Compute Stats
+            </button>
+            <p class="tiny muted privacy-note">
+              Privacy: Images stay on your device unless you enable Gemini API in Settings (top-right). Even then, they are sent directly to Google Gemini using your own key.
+            </p>
+          </div>
+
+          <!-- Right: 360° Interactive Orbit + Full Body Stats -->
+          <div class="card">
+            <div class="card-head">
+              <h3>Interactive 360° Orbit Preview</h3>
+              <span class="badge badge-info" id="orbitAngleBadge">0° Front</span>
+            </div>
+
+            <div class="orbit-stage" id="orbitStage">
+              <div class="orbit-display" id="orbitDisplay">
+                <!-- Renders captured image OR responsive BMI silhouette SVG -->
+              </div>
+              <div class="orbit-controls">
+                <span class="tiny muted">Drag slider to rotate</span>
+                <input type="range" id="orbitSlider" min="0" max="3" step="1" value="0" />
+                <button class="btn btn-ghost btn-sm" id="btnAutoRotate">Auto-Spin</button>
+              </div>
+            </div>
+
+            <div class="stats-grid" id="bodyStatsGrid">
+              <!-- Populated by scanner.js -->
+            </div>
+
+            <div class="bmi-scale-wrap">
+              <div class="bmi-scale-labels">
+                <span>Underweight (&lt;18.5)</span>
+                <span>Healthy (18.5–24.9)</span>
+                <span>Overweight (25–29.9)</span>
+                <span>Obese (30+)</span>
+              </div>
+              <div class="bmi-scale-bar">
+                <div class="bmi-scale-marker" id="bmiScaleMarker" style="left: 42%;"></div>
+              </div>
+            </div>
+
+            <div class="analysis-report" id="bodyAnalysisReport">
+              <h4>360° Posture &amp; Composition Insights</h4>
+              <p class="muted" id="bodyAnalysisText">
+                Click "Analyze 360° Body &amp; Compute Stats" to generate personalized insights based on your measurements and views.
+              </p>
+              <ul id="bodyAnalysisTips" class="check-list"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SYMPTOMS & RELIEF TAB ==================== -->
+      <section class="tab-panel" id="tab-symptoms" role="tabpanel">
+        <div class="section-header">
+          <div>
+            <h2>Symptom Solutions &amp; Recovery Guide</h2>
+            <p class="muted">Select or describe how you feel to receive practical, non-diagnostic relief steps tailored to your body stats &amp; daily logs.</p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>Select or Describe Symptoms</h3>
+            <div class="chip-grid" id="symptomChips">
+              <button class="chip" data-symptom="Lower back pain">Lower back pain</button>
+              <button class="chip" data-symptom="Neck & shoulder tension">Neck &amp; shoulder tension</button>
+              <button class="chip" data-symptom="Fatigue / low energy">Fatigue / low energy</button>
+              <button class="chip" data-symptom="Headache">Headache</button>
+              <button class="chip" data-symptom="Poor sleep">Poor sleep</button>
+              <button class="chip" data-symptom="Bloating / digestion">Bloating / digestion</button>
+              <button class="chip" data-symptom="Muscle soreness">Muscle soreness</button>
+              <button class="chip" data-symptom="Eye strain">Eye strain</button>
+              <button class="chip" data-symptom="Stress / anxiety">Stress / anxiety</button>
+              <button class="chip" data-symptom="Knee / joint stiffness">Knee / joint stiffness</button>
+            </div>
+
+            <div class="field mt-16">
+              <label for="inputSymptomText">Additional details or custom symptom</label>
+              <textarea id="inputSymptomText" rows="3" placeholder="e.g., Tight lower back after sitting for 6 hours, mild afternoon headache..."></textarea>
+            </div>
+
+            <div class="form-grid mt-12">
+              <div class="field">
+                <label for="inputSeverity">Severity</label>
+                <select id="inputSeverity">
+                  <option value="mild">Mild (noticeable, manageable)</option>
+                  <option value="moderate" selected>Moderate (affects focus/comfort)</option>
+                  <option value="severe">Severe (strong discomfort)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="inputDuration">Duration</label>
+                <select id="inputDuration">
+                  <option value="today">Just started today</option>
+                  <option value="days" selected>A few days</option>
+                  <option value="weeks">More than 2 weeks</option>
+                </select>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-block mt-16" id="btnAnalyzeSymptoms">
+              Get Relief Plan &amp; Healthy Suggestions
+            </button>
+
+            <div class="disclaimer-box mt-16">
+              <strong>Wellness Disclaimer:</strong> AuraFit 360 provides general lifestyle and wellness guidance only—it is not a substitute for professional medical advice, diagnosis, or treatment. Seek immediate care for severe, sudden, or worsening symptoms.
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Your Personalized Relief Plan</h3>
+              <span class="badge" id="symptomSourceBadge">Ready</span>
+            </div>
+            <div id="symptomResults" class="symptom-results">
+              <div class="empty-state">
+                <div class="empty-icon">✦</div>
+                <p>Choose one or more symptoms on the left to generate immediate relief steps, stretches, hydration/food checks, and long-term prevention tips.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== FOOD & WATER TAB ==================== -->
+      <section class="tab-panel" id="tab-nutrition" role="tabpanel">
+        <div class="section-header">
+          <div>
+            <h2>Food, Water &amp; Smart Habit Coach</h2>
+            <p class="muted">Log what you ate and how many cups of water you drank to receive instant habit recommendations.</p>
+          </div>
+          <button class="btn btn-ghost" id="btnResetTodayLogs">Clear Today's Logs</button>
+        </div>
+
+        <div class="nutrition-grid">
+          <!-- Water Tracker Card -->
+          <div class="card water-card">
+            <div class="card-head">
+              <h3>Hydration Tracker</h3>
+              <span class="badge badge-info" id="waterStatusBadge">Keep going</span>
+            </div>
+            <div class="water-hero">
+              <div class="water-vessel">
+                <div class="water-fill" id="waterFill" style="height:0%"></div>
+                <div class="water-text">
+                  <strong id="waterCupsBig">0</strong>
+                  <span>of <span id="waterGoalBig">10</span> cups</span>
+                  <small id="waterMlText">0 / 2,500 ml</small>
+                </div>
+              </div>
+              <div class="water-controls">
+                <button class="btn btn-primary btn-lg" id="btnAddWater">+1 Cup (250 ml)</button>
+                <button class="btn btn-secondary" id="btnAddTwoWater">+2 Cups (Bottle)</button>
+                <button class="btn btn-ghost" id="btnSubWater">−1 Cup</button>
+              </div>
+            </div>
+            <div class="water-cups-grid" id="waterCupsGrid"></div>
+            <p class="tiny muted mt-12" id="waterAdviceLine">Drink 1 cup upon waking to kickstart metabolism and reduce fatigue.</p>
+          </div>
+
+          <!-- Meal Logger Card -->
+          <div class="card">
+            <h3>Log What You Ate</h3>
+            <div class="form-grid">
+              <div class="field field-full">
+                <label for="inputFoodText">Meal / Snack description</label>
+                <input type="text" id="inputFoodText" placeholder="e.g., 2 eggs, avocado toast, black coffee OR grilled chicken salad" />
+              </div>
+              <div class="field">
+                <label for="inputMealType">Meal Type</label>
+                <select id="inputMealType">
+                  <option value="Breakfast">Breakfast</option>
+                  <option value="Lunch">Lunch</option>
+                  <option value="Dinner">Dinner</option>
+                  <option value="Snack">Snack</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="inputPortion">Portion Size</label>
+                <select id="inputPortion">
+                  <option value="0.75">Small</option>
+                  <option value="1" selected>Medium</option>
+                  <option value="1.35">Large</option>
+                </select>
+              </div>
+            </div>
+            <div class="quick-meals">
+              <span class="tiny muted">Quick add:</span>
+              <button class="chip chip-sm" data-meal="Oatmeal with berries and almonds">Oatmeal &amp; berries</button>
+              <button class="chip chip-sm" data-meal="Grilled chicken rice bowl with broccoli">Chicken bowl</button>
+              <button class="chip chip-sm" data-meal="Salmon salad with olive oil">Salmon salad</button>
+              <button class="chip chip-sm" data-meal="Greek yogurt and banana">Yogurt &amp; banana</button>
+              <button class="chip chip-sm" data-meal="Instant noodles and soda">Ramen &amp; soda</button>
+            </div>
+            <button class="btn btn-primary btn-block mt-12" id="btnLogMeal">
+              Log Food &amp; Analyze Habits
+            </button>
+
+            <div class="macro-summary mt-16">
+              <div class="macro-item">
+                <span>Calories</span>
+                <strong id="macroCal">0 / 2,250</strong>
+                <div class="mini-bar"><div class="mini-bar-fill cal" id="barCal" style="width:0%"></div></div>
+              </div>
+              <div class="macro-item">
+                <span>Protein</span>
+                <strong id="macroProt">0g</strong>
+                <div class="mini-bar"><div class="mini-bar-fill prot" id="barProt" style="width:0%"></div></div>
+              </div>
+              <div class="macro-item">
+                <span>Carbs</span>
+                <strong id="macroCarb">0g</strong>
+                <div class="mini-bar"><div class="mini-bar-fill carb" id="barCarb" style="width:0%"></div></div>
+              </div>
+              <div class="macro-item">
+                <span>Fats</span>
+                <strong id="macroFat">0g</strong>
+                <div class="mini-bar"><div class="mini-bar-fill fat" id="barFat" style="width:0%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col mt-20">
+          <div class="card">
+            <h3>Today's Food Log</h3>
+            <div id="mealLogList" class="meal-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Healthy Habit Suggestions</h3>
+              <button class="btn btn-secondary btn-sm" id="btnRefreshHabits">↻ Refresh Advice</button>
+            </div>
+            <div id="habitSuggestionsList" class="habit-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== EXERCISE CAM TAB ==================== -->
+      <section class="tab-panel" id="tab-exercise" role="tabpanel">
+        <div class="section-header">
+          <div>
+            <h2>Live Camera Exercise Verifier</h2>
+            <p class="muted">Real-time motion &amp; pose verification confirms you actually performed each rep—starting with Jumping Jacks.</p>
+          </div>
+          <div class="engine-badge" id="poseEngineBadge">Engine: Ready</div>
+        </div>
+
+        <div class="exercise-grid">
+          <!-- Camera Viewport -->
+          <div class="card exercise-stage-card">
+            <div class="exercise-viewport" id="exerciseViewport">
+              <video id="exVideo" autoplay playsinline muted></video>
+              <canvas id="exCanvas"></canvas>
+
+              <div class="ex-overlay-top">
+                <div class="ex-pill" id="exExerciseBadge">Jumping Jacks</div>
+                <div class="ex-pill phase-pill" id="exPhasePill">PHASE: IDLE</div>
+                <div class="ex-pill" id="exVerifiedPill">✓ Waiting for camera</div>
+              </div>
+
+              <div class="ex-overlay-bottom">
+                <div class="ex-rep-bubble">
+                  <span class="tiny">VERIFIED REPS</span>
+                  <strong id="exRepCount">0</strong>
+                  <span class="tiny" id="exGoalDisplay">/ 20 goal</span>
+                </div>
+                <div class="ex-feedback-banner" id="exFeedbackBanner">
+                  Select an exercise and start the camera (or try Demo Mode) to verify your reps in real time.
+                </div>
+              </div>
+            </div>
+
+            <div class="ex-controls">
+              <button class="btn btn-primary btn-lg" id="btnStartExCam">📷 Start Camera Verification</button>
+              <button class="btn btn-secondary" id="btnDemoEx">▶ Demo Simulation</button>
+              <button class="btn btn-ghost" id="btnResetEx">↺ Reset Set</button>
+              <button class="btn btn-success hidden" id="btnSaveWorkout">✓ Save Workout</button>
+            </div>
+          </div>
+
+          <!-- Exercise Controls & Stats -->
+          <div class="card">
+            <h3>Choose Exercise</h3>
+            <div class="exercise-selector" id="exerciseSelector">
+              <button class="ex-option active" data-exercise="jumping_jacks">
+                <strong>Jumping Jacks</strong>
+                <span>Full-body cardio • Tracks arms up + jump wide</span>
+              </button>
+              <button class="ex-option" data-exercise="squats">
+                <strong>Bodyweight Squats</strong>
+                <span>Legs &amp; glutes • Tracks vertical hip drop &amp; rise</span>
+              </button>
+              <button class="ex-option" data-exercise="high_knees">
+                <strong>High Knees</strong>
+                <span>Cardio &amp; core • Tracks alternating knee lifts</span>
+              </button>
+              <button class="ex-option" data-exercise="arm_raises">
+                <strong>Shoulder Arm Raises</strong>
+                <span>Posture &amp; relief • Great for neck/shoulder tension</span>
+              </button>
+            </div>
+
+            <div class="form-grid mt-16">
+              <div class="field">
+                <label for="inputRepGoal">Target Reps</label>
+                <input type="number" id="inputRepGoal" min="5" max="200" value="20" />
+              </div>
+              <div class="field">
+                <label for="inputVoiceCue">Audio Feedback</label>
+                <select id="inputVoiceCue">
+                  <option value="on" selected>Voice + Chime On</option>
+                  <option value="chime">Chime Only</option>
+                  <option value="off">Muted</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="live-metrics mt-16">
+              <div class="live-metric-box">
+                <span>Elapsed</span>
+                <strong id="exTimer">00:00</strong>
+              </div>
+              <div class="live-metric-box">
+                <span>Est. Burn</span>
+                <strong id="exCalories">0 kcal</strong>
+              </div>
+              <div class="live-metric-box">
+                <span>Form Score</span>
+                <strong id="exFormScore">—</strong>
+              </div>
+            </div>
+
+            <div class="mt-16">
+              <div class="meter-label">
+                <span>Motion / Pose Activity Confidence</span>
+                <strong id="exConfidencePct">0%</strong>
+              </div>
+              <div class="mini-bar tall"><div class="mini-bar-fill prot" id="exConfidenceBar" style="width:0%"></div></div>
+              <p class="tiny muted mt-8" id="exCoachTip">
+                Tip: Stand 6–8 ft (2–2.5 m) back so your full body fits inside the camera frame with good front lighting.
+              </p>
+            </div>
+
+            <div class="divider"></div>
+            <h4>Recent Verified Sessions</h4>
+            <div id="workoutHistoryList" class="workout-history"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Settings Modal (Gemini API Integration) -->
+    <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal">
+        <div class="card-head">
+          <h3 id="settingsTitle">AI Engine Settings (Optional Gemini API)</h3>
+          <button class="btn btn-ghost btn-sm" id="btnCloseSettings">✕</button>
+        </div>
+        <p class="muted tiny">
+          AuraFit 360 works completely out of the box in <strong>Smart Local Mode</strong> using built-in biomechanical formulas, nutrition databases, and live camera pose verification.
+          Add your Google Gemini API key below to upgrade 360° body analysis, symptom relief, and habit coaching with live multimodal Gemini reasoning.
+        </p>
+
+        <div class="field mt-16">
+          <label for="inputGeminiKey">Gemini API Key (stored only in your browser)</label>
+          <input type="password" id="inputGeminiKey" placeholder="AIza..." autocomplete="off" />
+        </div>
+
+        <div class="field mt-12">
+          <label for="inputGeminiModel">Gemini Model</label>
+          <select id="inputGeminiModel">
+            <option value="gemini-helium">gemini-helium (Fast &amp; token-efficient)</option>
+            <option value="gemini-4-neon">gemini-4-neon (Frontier intelligence)</option>
+            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (High throughput)</option>
+          </select>
+        </div>
+
+        <div class="modal-actions mt-16">
+          <button class="btn btn-primary" id="btnSaveSettings">Save Settings</button>
+          <button class="btn btn-ghost" id="btnClearGeminiKey">Remove Key</button>
+        </div>
+
+        <div class="disclaimer-box mt-16">
+          <strong>Using <code>gemini-api</code> CLI?</strong> Run <code>gemini-api whoami</code> in your terminal to verify your local credentials. Your web app calls the Gemini REST endpoint directly from the browser only when a key is saved above.
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  </div>
+
+  <!-- Scripts (classic order so file:// and http://localhost both work cleanly) -->
+  <script src="js/state.js"></script>
+  <script src="js/metrics.js"></script>
+  <script src="js/gemini.js"></script>
+  <script src="js/scanner.js"></script>
+  <script src="js/symptoms.js"></script>
+  <script src="js/nutrition.js"></script>
+  <script src="js/exercise.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
