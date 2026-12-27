@@ -133,6 +133,16 @@ window.AuraFit = window.AuraFit || {};
     save();
   }
 
+  function removeWorkout(id) {
+    state.workouts = state.workouts.filter(w => String(w.id) !== String(id));
+    save();
+  }
+
+  function clearWorkouts() {
+    state.workouts = [];
+    save();
+  }
+
   function toast(msg) {
     const wrap = document.getElementById('toastContainer');
     if (!wrap) return;
@@ -161,6 +171,8 @@ window.AuraFit = window.AuraFit || {};
     clearTodayLogs,
     getWorkoutsToday,
     addWorkout,
+    removeWorkout,
+    clearWorkouts,
     toast
   };
 })();
