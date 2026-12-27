@@ -29,6 +29,34 @@ window.AuraFit = window.AuraFit || {};
       tip: 'Slowly lift both arms out to your sides until overhead, then lower with control.',
       openLabel: 'ARMS OVERHEAD',
       closedLabel: 'ARMS DOWN'
+    },
+    lunges: {
+      name: 'Alternating Lunges',
+      kcalPerRep: 0.36,
+      tip: 'Step forward, lower your back knee toward the floor with torso upright, then push back up.',
+      openLabel: 'LUNGE LOW',
+      closedLabel: 'STANDING'
+    },
+    push_ups: {
+      name: 'Push-Ups',
+      kcalPerRep: 0.42,
+      tip: 'Keep your body in a straight line, lower chest toward the floor, and press back up.',
+      openLabel: 'CHEST LOW',
+      closedLabel: 'ARMS EXTENDED'
+    },
+    side_crunches: {
+      name: 'Standing Side Crunches',
+      kcalPerRep: 0.18,
+      tip: 'Place hands behind your head and crunch elbow toward your lifted side knee.',
+      openLabel: 'CRUNCHED',
+      closedLabel: 'CENTERED'
+    },
+    torso_twists: {
+      name: 'Torso Twists',
+      kcalPerRep: 0.14,
+      tip: 'Keep hips facing forward and rotate your shoulders smoothly left and right.',
+      openLabel: 'TWISTED',
+      closedLabel: 'CENTER'
     }
   };
 
@@ -249,6 +277,27 @@ window.AuraFit = window.AuraFit || {};
     } else if (currentEx === 'arm_raises') {
       legSpread = 20;
       armAngle = -0.35 + cycle * 1.85;
+    } else if (currentEx === 'lunges') {
+      hipY = h * 0.50 + cycle * 44;
+      shoulderY = h * 0.29 + cycle * 44;
+      headY = h * 0.19 + cycle * 44;
+      legSpread = 24 + cycle * 32;
+      armAngle = 0.05 + cycle * 0.2;
+    } else if (currentEx === 'push_ups') {
+      const base = h * 0.62 - (1 - cycle) * 38;
+      shoulderY = base;
+      headY = base - 22;
+      hipY = base + 12;
+      armAngle = -0.7 + cycle * 0.5;
+      legSpread = 52;
+    } else if (currentEx === 'side_crunches') {
+      armAngle = 1.05;
+      legSpread = 22;
+      if (Math.sin(t) >= 0) leftKneeLift = cycle * 44;
+      else rightKneeLift = (1 - cycle) * 44;
+    } else if (currentEx === 'torso_twists') {
+      armAngle = 0.1;
+      legSpread = 28;
     }
 
     const isOpen = cycle > 0.7;
@@ -310,6 +359,12 @@ window.AuraFit = window.AuraFit || {};
         activeSignal = energy.lower;
       } else if (currentEx === 'arm_raises') {
         activeSignal = energy.upper;
+      } else if (currentEx === 'lunges') {
+        activeSignal = (energy.lower * 0.6) + (energy.center * 0.4);
+      } else if (currentEx === 'push_ups') {
+        activeSignal = (energy.center * 0.7) + (energy.upper * 0.3);
+      } else if (currentEx === 'side_crunches' || currentEx === 'torso_twists') {
+        activeSignal = (energy.upper * 0.5) + (energy.center * 0.5);
       }
 
       peakConfidence = Math.max(peakConfidence, activeSignal);
@@ -440,17 +495,32 @@ window.AuraFit = window.AuraFit || {};
 
   function renderHistory() {
     const list = document.getElementById('workoutHistoryList');
-    const items = window.AuraFit.Store.state.workouts.slice(0, 6);
+    const clearBtn = document.getElementById('btnClearWorkouts');
+    const items = window.AuraFit.Store.state.workouts.slice(0, 12);
+    if (clearBtn) clearBtn.classList.toggle('hidden', items.length === 0);
     if (!items.length) {
       list.innerHTML = `<p class="tiny muted">No verified workouts saved yet. Complete a set and click Save Workout!</p>`;
       return;
     }
     list.innerHTML = items.map(w => `
-      <div class="workout-item">
-        <strong>${w.name} — ${w.reps} reps</strong>
-        <div class="meal-item-meta">${w.date} • ${w.duration} • ${w.kcal} kcal • ${w.mode}</div>
+      <div class="workout-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <strong>${w.name} — ${w.reps} reps</strong>
+          <div class="meal-item-meta">${w.date} • ${w.duration} • ${w.kcal} kcal • ${w.mode}</div>
+        </div>
+        <button class="btn btn-ghost btn-sm" data-del-workout="${w.id}" title="Erase this workout">✕</button>
       </div>
     `).join('');
+
+    list.querySelectorAll('[data-del-workout]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        window.AuraFit.Store.removeWorkout(btn.dataset.delWorkout);
+        renderHistory();
+        if (window.AuraFit.App) window.AuraFit.App.refreshOverview();
+        if (window.AuraFit.Nutrition) window.AuraFit.Nutrition.renderAll();
+        window.AuraFit.Store.toast('Exercise log entry erased.');
+      });
+    });
   }
 
   function saveWorkout() {
@@ -500,6 +570,16 @@ window.AuraFit = window.AuraFit || {};
     document.getElementById('btnDemoEx').addEventListener('click', toggleDemo);
     document.getElementById('btnResetEx').addEventListener('click', resetSet);
     document.getElementById('btnSaveWorkout').addEventListener('click', saveWorkout);
+    const clearBtn = document.getElementById('btnClearWorkouts');
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        window.AuraFit.Store.clearWorkouts();
+        renderHistory();
+        if (window.AuraFit.App) window.AuraFit.App.refreshOverview();
+        if (window.AuraFit.Nutrition) window.AuraFit.Nutrition.renderAll();
+        window.AuraFit.Store.toast('All exercise logs cleared.');
+      });
+    }
   }
 
   window.AuraFit.Exercise = { init, selectExercise, stopActive, renderHistory };
