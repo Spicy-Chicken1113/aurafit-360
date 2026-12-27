@@ -26,12 +26,12 @@ window.AuraFit = window.AuraFit || {};
       <svg viewBox="0 0 220 260" width="220" height="250" aria-label="360 Body Proportion Silhouette">
         <defs>
           <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.85"/>
-            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.45"/>
+            <stop offset="0%" stop-color="#3d8b80" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#4b7ea3" stop-opacity="0.7"/>
           </linearGradient>
         </defs>
-        <ellipse cx="${cx}" cy="238" rx="68" ry="12" fill="none" stroke="rgba(45,212,191,0.35)" stroke-width="1.5" stroke-dasharray="4 4"/>
-        <circle cx="${cx + headShift}" cy="40" r="21" fill="rgba(45,212,191,0.12)" stroke="url(#bodyGrad)" stroke-width="2.2"/>
+        <ellipse cx="${cx}" cy="238" rx="68" ry="12" fill="none" stroke="rgba(61,139,128,0.4)" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <circle cx="${cx + headShift}" cy="40" r="21" fill="rgba(61,139,128,0.12)" stroke="url(#bodyGrad)" stroke-width="2.2"/>
         <path d="
           M ${cx - shoulderW / 2} 78
           Q ${cx} 65 ${cx + shoulderW / 2} 78
@@ -45,7 +45,7 @@ window.AuraFit = window.AuraFit || {};
           L ${cx - torsoW / 2} 165
           L ${cx - waistW / 2} 135
           Z"
-          fill="rgba(56,189,248,0.12)" stroke="url(#bodyGrad)" stroke-width="2.2" stroke-linejoin="round"/>
+          fill="rgba(75,126,163,0.12)" stroke="url(#bodyGrad)" stroke-width="2.2" stroke-linejoin="round"/>
         ${!isSide ? `
           <line x1="${cx - shoulderW / 2}" y1="78" x2="${cx - shoulderW / 2 - 14}" y2="148" stroke="url(#bodyGrad)" stroke-width="4" stroke-linecap="round"/>
           <line x1="${cx + shoulderW / 2}" y1="78" x2="${cx + shoulderW / 2 + 14}" y2="148" stroke="url(#bodyGrad)" stroke-width="4" stroke-linecap="round"/>
