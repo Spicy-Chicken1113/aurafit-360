@@ -32,7 +32,9 @@ window.AuraFit = window.AuraFit || {};
       timeline: [],
       settings: {
         geminiApiKey: '',
-        geminiModel: 'gemini-helium'
+        geminiModel: 'gemini-helium',
+        theme: 'dark',
+        lang: 'en'
       }
     };
   }
