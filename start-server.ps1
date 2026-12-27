@@ -9,7 +9,7 @@ $Listener = New-Object System.Net.HttpListener
 $Listener.Prefixes.Add($Prefix)
 $Listener.Start()
 
-Write-Host "AuraFit 360 running at $Prefix" -ForegroundColor Cyan
+Write-Host "VitalScope running at $Prefix" -ForegroundColor Cyan
 Write-Host "Press Ctrl+C to stop the server." -ForegroundColor DarkGray
 
 $MimeTypes = @{
